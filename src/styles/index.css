@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-sans bg-ivory text-brown antialiased;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a {
+    @apply text-inherit no-underline;
+  }
+
+  img {
+    @apply max-w-full block;
+  }
+
+  ::selection {
+    background: theme('colors.brass');
+    color: theme('colors.teal');
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid theme('colors.brass');
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .container {
+    @apply max-w-[1180px] mx-auto px-[6vw];
+  }
+
+  /* Reveal on scroll animations */
+  .reveal {
+    @apply opacity-0;
+    transform: translateY(28px);
+    transition: opacity 0.9s cubic-bezier(0.16, 0.8, 0.24, 1), transform 0.9s cubic-bezier(0.16, 0.8, 0.24, 1);
+  }
+
+  .reveal.in {
+    @apply opacity-100;
+    transform: translateY(0);
+  }
+
+  .reveal-stagger > * {
+    transition-delay: calc(var(--i, 0) * 90ms);
+  }
+
+  /* Leaf animation */
+  .leaf {
+    @apply absolute w-2 h-3 rounded-[0_100%_0_100%];
+    background: theme('colors.brass');
+    opacity: 0.55;
+    animation: drift linear infinite;
+  }
+
+  /* Scroll cue pulse */
+  .scroll-cue-line {
+    @apply w-px bg-gradient-to-b from-brass to-transparent;
+    animation: pulse-line 2.2s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
