@@ -33,25 +33,47 @@
   }
 }
 
+/* Keyframe animations for reveal */
+@keyframes revealVisible {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes revealHidden {
+  to {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+
 @layer components {
   .container {
     @apply max-w-[1180px] mx-auto px-[6vw];
   }
 
-  /* Reveal on scroll animations */
+  /* Reveal on scroll animations - USES KEYFRAMES */
   .reveal {
-    @apply opacity-0;
+    opacity: 0;
     transform: translateY(28px);
-    transition: opacity 0.9s cubic-bezier(0.16, 0.8, 0.24, 1), transform 0.9s cubic-bezier(0.16, 0.8, 0.24, 1);
   }
 
   .reveal.in {
-    @apply opacity-100;
-    transform: translateY(0);
+    animation: revealVisible 0.9s cubic-bezier(0.16, 0.8, 0.24, 1) forwards !important;
   }
 
-  .reveal-stagger > * {
-    transition-delay: calc(var(--i, 0) * 90ms);
+  /* Stagger effect for children */
+  .reveal-stagger > .reveal {
+    animation-delay: calc(var(--i, 0) * 90ms);
+  }
+
+  .reveal-stagger > .reveal.in {
+    animation-delay: calc(var(--i, 0) * 90ms);
   }
 
   /* Leaf animation */
@@ -66,6 +88,16 @@
   .scroll-cue-line {
     @apply w-px bg-gradient-to-b from-brass to-transparent;
     animation: pulse-line 2.2s ease-in-out infinite;
+  }
+
+  /* Hide scrollbar for horizontal scroll */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
   }
 }
 

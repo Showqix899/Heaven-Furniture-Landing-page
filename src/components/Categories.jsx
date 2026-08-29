@@ -1,4 +1,5 @@
 import Icon from './Icons'
+import { useReveal } from '../hooks/useReveal'
 
 const categories = [
     {
@@ -35,12 +36,15 @@ const categories = [
 
 
 function Categories() {
+    const headingRef = useReveal()
+    const gridRef = useReveal()
+
     return (
         <section className="bg-ivory py-[130px]">
             <div className="container">
 
                 {/* Heading */}
-                <div className="mb-[60px]">
+                <div ref={headingRef} className="reveal mb-[60px]">
                     <div className="text-[0.78rem] uppercase tracking-[0.24em] text-wood-2">
                         What We Craft
                     </div>
@@ -53,11 +57,12 @@ function Categories() {
                 </div>
 
                 {/* Category cards */}
-                <div className="grid grid-cols-1 gap-px border border-brass/30 bg-brass/30 sm:grid-cols-2 lg:grid-cols-5">
-                    {categories.map((category) => (
+                <div ref={gridRef} className="reveal-stagger grid grid-cols-1 gap-px border border-brass/30 bg-brass/30 sm:grid-cols-2 lg:grid-cols-5">
+                    {categories.map((category, i) => (
                         <div
                             key={category.number}
-                            className="group relative flex min-h-[280px] flex-col justify-end overflow-hidden bg-ivory px-[22px] py-9 transition-all duration-500 hover:-translate-y-1 hover:bg-ivory-2 hover:shadow-[0_18px_45px_rgba(58,42,30,0.10)]"
+                            className="reveal group relative flex min-h-[280px] flex-col justify-end overflow-hidden bg-ivory px-[22px] py-9 transition-all duration-500 hover:-translate-y-1 hover:bg-ivory-2 hover:shadow-[0_18px_45px_rgba(58,42,30,0.10)]"
+                            style={{ '--i': i }}
                         >
                             {/* Hover glow */}
                             <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,#DEC48E_0%,transparent_55%)] opacity-0 transition duration-500 group-hover:opacity-[0.16]" />

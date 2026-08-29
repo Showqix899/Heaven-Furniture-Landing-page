@@ -1,4 +1,11 @@
+import { useReveal } from '../hooks/useReveal'
+
 function Footer() {
+  const ctaHeadingRef = useReveal()
+  const ctaDescRef = useReveal()
+  const ctaButtonsRef = useReveal()
+  const footerInfoRef = useReveal()
+
   return (
     <footer className="bg-teal text-ivory">
 
@@ -7,7 +14,7 @@ function Footer() {
         <div className="container text-center">
 
           {/* Heading */}
-          <h2 className="mx-auto max-w-[780px] font-serif text-[clamp(2.2rem,5vw,4rem)] font-normal leading-[1.15]">
+          <h2 ref={ctaHeadingRef} className="reveal mx-auto max-w-[780px] font-serif text-[clamp(2.2rem,5vw,4rem)] font-normal leading-[1.15]">
             Let's design{' '}
             <em className="text-brass-light">
               your
@@ -18,13 +25,13 @@ function Footer() {
           </h2>
 
           {/* Description */}
-          <p className="mx-auto mt-[26px] max-w-[480px] text-[1.05rem] font-light leading-[1.7] text-ivory/80">
+          <p ref={ctaDescRef} className="reveal mx-auto mt-[26px] max-w-[480px] text-[1.05rem] font-light leading-[1.7] text-ivory/80">
             Book a free consultation at our Agrabad showroom, or reach
             out — our designers reply the same day.
           </p>
 
           {/* CTA buttons */}
-          <div className="mt-11 flex flex-wrap items-center justify-center gap-6">
+          <div ref={ctaButtonsRef} className="reveal mt-11 flex flex-wrap items-center justify-center gap-6">
 
             <a
               href="tel:+8801960481983"
@@ -43,7 +50,7 @@ function Footer() {
           </div>
 
           {/* Footer information */}
-          <div className="mt-[130px] grid grid-cols-1 gap-[30px] border-t border-brass/30 pt-[50px] text-left sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+          <div ref={footerInfoRef} className="reveal mt-[130px] grid grid-cols-1 gap-[30px] border-t border-brass/30 pt-[50px] text-left sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
 
             {/* Brand */}
             <div>

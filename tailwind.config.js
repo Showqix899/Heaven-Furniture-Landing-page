@@ -44,12 +44,18 @@ export default {
           '0%, 100%': { opacity: '0.3' },
           '50%': { opacity: '1' },
         },
-        reveal: {
-          from: {
+        revealHidden: {
+          'from': {
             opacity: '0',
             transform: 'translateY(28px)',
           },
-          to: {
+        },
+        revealVisible: {
+          'from': {
+            opacity: '0',
+            transform: 'translateY(28px)',
+          },
+          'to': {
             opacity: '1',
             transform: 'translateY(0)',
           },
@@ -59,7 +65,8 @@ export default {
         sway: 'sway 7s ease-in-out infinite',
         drift: 'drift linear infinite',
         'pulse-line': 'pulse-line 2.2s ease-in-out infinite',
-        reveal: 'reveal 0.9s cubic-bezier(0.16, 0.8, 0.24, 1) forwards',
+        'reveal-visible': 'revealVisible 0.9s cubic-bezier(0.16, 0.8, 0.24, 1) forwards',
+        'reveal-hidden': 'revealHidden 0.01s ease-out forwards',
       },
       backdropFilter: {
         none: 'none',

@@ -1,7 +1,10 @@
 import Navbar from './components/Navbar.jsx'
 import Hero from './components/Hero.jsx'
 import BrandIntro from './components/BrandIntro.jsx'
-import WhyChoose from './components/WhyChoose.jsx'
+import SofaShowcase from './components/SofaShowcase.jsx'
+import SofaMakingAnimation from './components/SofaMakingAnimation.jsx'
+import HorizontalFurnitureScrollAuto from './components/HorizontalFurnitureScrollAuto.jsx'
+import WhyChooseEnhanced from './components/WhyChooseEnhanced.jsx'
 import Categories from './components/Categories.jsx'
 import Testimonial from './components/Testimonial'
 import Milestones from './components/Milestones'
@@ -11,16 +14,16 @@ function App() {
   return (
     <main>
       <Navbar />
-      {/* Temporary placeholder — real Hero section comes in Step 3 */}
-      <div className="min-h-[150vh] bg-teal text-ivory font-serif px-[6vw] py-24">
-        <Hero/>
-        <BrandIntro/>
-        <WhyChoose/>
-        <Categories/>
-        <Testimonial />
-        <Milestones />
-        <Footer/>
-      </div>
+      <Hero/>
+      <BrandIntro/>
+      <SofaShowcase/>
+      <SofaMakingAnimation/>
+      <HorizontalFurnitureScrollAuto/>
+      <WhyChooseEnhanced/>
+      <Categories/>
+      <Testimonial />
+      <Milestones />
+      <Footer/>
     </main>
   )
 }

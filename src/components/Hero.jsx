@@ -1,9 +1,40 @@
+import { useEffect, useRef } from 'react'
+import GrowingTreesSVG from './GrowingTreesSVG'
+import AnimatedSofaSVG from './AnimatedSofaSVG'
+
 function Hero() {
+  const leafHostRef = useRef(null)
+
+  useEffect(() => {
+    if (!leafHostRef.current) return
+
+    // Generate random falling leaves
+    const leafCount = 12
+    for (let i = 0; i < leafCount; i++) {
+      const leaf = document.createElement('div')
+      leaf.className = 'leaf'
+      leaf.style.left = Math.random() * 100 + '%'
+      leaf.style.bottom = -10 - Math.random() * 20 + 'px'
+      leaf.style.animationDuration = 10 + Math.random() * 10 + 's'
+      leaf.style.animationDelay = Math.random() * 10 + 's'
+      leaf.style.opacity = 0.3 + Math.random() * 0.3
+      leafHostRef.current.appendChild(leaf)
+    }
+  }, [])
+
   return (
     <section className="relative min-h-screen bg-teal text-ivory flex items-center overflow-hidden rounded-xl translate-x-1">
       
       {/* Background */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_90%_70%_at_75%_10%,#1E332E_0%,#131F1D_55%,#0E1614_100%)]" />
+
+      {/* Leaf container */}
+      <div ref={leafHostRef} className="absolute inset-0 pointer-events-none" />
+
+      {/* Growing Trees Animation - Right side */}
+      <div className="absolute right-0 bottom-0 w-1/2 h-full opacity-40 pointer-events-none">
+        <GrowingTreesSVG />
+      </div>
 
       {/* Content */}
       <div className="relative z-10 px-[6vw] max-w-[900px] pt-20">
@@ -54,7 +85,7 @@ function Hero() {
 
       {/* Scroll cue */}
       <div className="absolute bottom-8 left-[6vw] z-10 flex items-center gap-2.5 text-[0.72rem] uppercase tracking-[0.18em] text-ivory/55">
-        <div className="h-[34px] w-px bg-gradient-to-b from-brass to-transparent" />
+        <div className="scroll-cue-line h-[34px]" />
         <span>Scroll</span>
       </div>
 

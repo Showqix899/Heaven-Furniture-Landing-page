@@ -1,4 +1,5 @@
 import Icon from './Icons'
+import { useReveal } from '../hooks/useReveal'
 
 
 const reasons = [
@@ -61,12 +62,15 @@ const reasons = [
 ]
 
 function WhyChoose() {
+    const headingRef = useReveal()
+    const gridRef = useReveal()
+
     return (
         <section id="why" className="bg-teal py-[130px] text-ivory">
             <div className="container">
 
                 {/* Section heading */}
-                <div className="mb-[70px] flex flex-wrap items-end justify-between gap-5">
+                <div ref={headingRef} className="reveal mb-[70px] flex flex-wrap items-end justify-between gap-5">
                     <div>
                         <div className="text-[0.78rem] uppercase tracking-[0.24em] text-brass-light">
                             Why Homeowners Choose Heaven
@@ -85,11 +89,12 @@ function WhyChoose() {
                 </div>
 
                 {/* Reasons grid */}
-                <div className="grid grid-cols-1 border-t border-brass/30 sm:grid-cols-2 lg:grid-cols-4">
-                    {reasons.map((reason) => (
+                <div ref={gridRef} className="reveal-stagger grid grid-cols-1 border-t border-brass/30 sm:grid-cols-2 lg:grid-cols-4">
+                    {reasons.map((reason, i) => (
                         <div
                             key={reason.number}
-                            className="border-b border-brass/30 py-[34px] pr-6 lg:border-r lg:last:border-r-0"
+                            className="reveal border-b border-brass/30 py-[34px] pr-6 lg:border-r lg:last:border-r-0"
+                            style={{ '--i': i }}
                         >
                             <div className="font-serif text-[0.85rem] italic text-brass-light/80">
                                 {reason.number}
