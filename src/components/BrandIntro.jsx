@@ -1,6 +1,11 @@
+
+
 function BrandIntro() {
   return (
-    <section className="bg-ivory px-0 py-[130px] text-center">
+
+
+    
+      <section className="bg-ivory px-0 py-[130px] text-center">
       <div className="container">
 
         {/* Decorative line */}
@@ -23,6 +28,7 @@ function BrandIntro() {
 
       </div>
     </section>
+    
   )
 }
 

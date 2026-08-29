@@ -9,10 +9,11 @@ import Footer from './components/Footer'
 
 function App() {
   return (
-    <main>
+    
+    <main className='w-full overflow-x-hidden'>
       <Navbar />
       {/* Temporary placeholder — real Hero section comes in Step 3 */}
-      <div className="min-h-[150vh] bg-teal text-ivory font-serif px-[6vw] py-24">
+      <div className="min-h-[150vh] bg-teal text-ivory font-serif px-[6vw] py-24 w-full">
         <Hero/>
         <BrandIntro/>
         <WhyChoose/>
@@ -22,6 +23,7 @@ function App() {
         <Footer/>
       </div>
     </main>
+  
   )
 }
 
