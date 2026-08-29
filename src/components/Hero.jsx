@@ -23,7 +23,7 @@ function Hero() {
   }, [])
 
   return (
-    <section className="relative min-h-screen bg-teal text-ivory flex items-center overflow-hidden rounded-xl translate-x-1">
+    <section className="relative min-h-screen bg-teal text-ivory flex items-center overflow-hidden rounded-xl translate-x-1 overflow-x-hidden">
       
       {/* Background */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_90%_70%_at_75%_10%,#1E332E_0%,#131F1D_55%,#0E1614_100%)]" />

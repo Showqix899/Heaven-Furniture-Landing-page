@@ -12,7 +12,7 @@ import Footer from './components/Footer'
 
 function App() {
   return (
-    <main>
+    <main className='w-full overflow-x-hidden'>
       <Navbar />
       <Hero/>
       <BrandIntro/>
