@@ -69,7 +69,7 @@ function WhyChoose() {
                 <div className="mb-[70px] flex flex-wrap items-end justify-between gap-5">
                     <div>
                         <div className="text-[0.78rem] uppercase tracking-[0.24em] text-brass-light">
-                            Why Homeowners Choose Heaven
+                            Why Customers Choose Heaven Mart
                         </div>
 
                         <h2 className="mt-3.5 font-serif text-[clamp(2rem,4vw,3.1rem)] font-normal leading-tight">

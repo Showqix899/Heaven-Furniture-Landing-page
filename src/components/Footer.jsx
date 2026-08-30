@@ -27,7 +27,7 @@ function Footer() {
           <div className="mt-11 flex flex-wrap items-center justify-center gap-6">
 
             <a
-              href="tel:+8801960481983"
+               href="https://wa.me/8801960481983"
               className="inline-flex items-center gap-2.5 rounded-[2px] bg-brass px-[30px] py-4 text-[0.86rem] font-semibold tracking-[0.04em] text-teal transition duration-300 hover:-translate-y-0.5 hover:bg-brass-light"
             >
               Call +880 1960-481983
@@ -42,8 +42,46 @@ function Footer() {
 
           </div>
 
+          {/* Meet the Founder */}
+          <div className="mx-auto mt-[110px] max-w-[860px] border-t border-brass/30 pt-[70px] text-left">
+            <div className="flex flex-col items-center gap-10 sm:flex-row sm:items-start">
+
+              {/* Photo */}
+              <div className="shrink-0">
+                <div className="h-[140px] w-[140px] overflow-hidden rounded-full border border-brass/40 sm:h-[160px] sm:w-[160px]">
+                  <img
+                    src="/images/manage.jpg"
+                    alt="Founder and Managing Director of Heaven Furniture Mart, Agrabad Showroom"
+                    className="h-full w-full object-cover object-top"
+                  />
+                </div>
+              </div>
+
+              {/* Quote + credentials */}
+              <div className="text-center sm:text-left">
+                <span className="mb-3 block font-serif text-[2.4rem] italic leading-none text-brass-light">
+                  "
+                </span>
+
+                <p className="max-w-[540px] font-serif text-[1.3rem] italic leading-[1.55] text-ivory/90 sm:text-[1.45rem]">
+                  Every detail is crafted to bring lasting beauty into your home.
+                </p>
+
+                <div className="mt-6">
+                  <span className="block text-[0.95rem] font-medium tracking-[0.02em] text-ivory">
+                    Abul Kalam Bhuiyan
+                  </span>
+                  <span className="mt-1 block text-[0.78rem] uppercase tracking-[0.14em] text-brass-light">
+                    Managing Director & Founder — Agrabad Showroom
+                  </span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
           {/* Footer information */}
-          <div className="mt-[130px] grid grid-cols-1 gap-[30px] border-t border-brass/30 pt-[50px] text-left sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+          <div className="mt-[70px] grid grid-cols-1 gap-[30px] border-t border-brass/30 pt-[50px] text-left sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
 
             {/* Brand */}
             <div>
@@ -83,10 +121,12 @@ function Footer() {
               </h4>
 
               <a
-                href="tel:+8801960481983"
-                className="mb-2.5 block text-[0.86rem] font-light text-ivory/70 transition hover:text-brass-light"
+                href="https://wa.me/8801960481983"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block text-[0.86rem] font-light text-ivory/70 transition hover:text-brass-light"
               >
-                +880 1960-481983
+                WhatsApp
               </a>
 
               <a

@@ -18,7 +18,7 @@ function Navbar() {
           : 'py-[26px] border-b border-transparent'}`}
     >
       <div className="font-serif text-[0.9rem] font-medium tracking-[0.09em] sm:text-[1.15rem] sm:tracking-[0.12em]">
-        HEAVEN <span className="text-brass-light">FURNITURE MART</span>
+       <a href="#hero" className='btn'> HEAVEN <span className="text-brass-light">FURNITURE MART</span></a>
       </div>
       <div className="hidden sm:flex items-center gap-2.5 text-[0.82rem] tracking-[0.04em] text-ivory-2">
         <span>Agrabad, Chattogram</span>
